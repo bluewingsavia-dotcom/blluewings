@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<title>Bluewings Aviation LLC – Aircraft Rental &amp; Solutions</title>
+<meta content="Rent high-quality aircraft on demand. Transparent rates. Multiple locations. Book online in minutes." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Keep ONE Feather Icons script -->
+<script src="https://unpkg.com/feather-icons"></script>
+<!-- Google Maps -->
+<script async="" defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&amp;callback=initMap"></script>
+<script defer="" src="components/navbar.js"></script>
+<script defer="" src="components/footer.js"></script>
+<style>
+    :root{
+      /* High-contrast palette (AA+) */
+      --bg: #0b1220;              /* page bg behind hero video tint */
+      --card: #ffffff;            /* cards */
+      --ink: #0f172a;             /* body text */
+      --ink-soft: #334155;        /* secondary text */
+      --brand: #2157ff;           /* primary */
+      --brand-ink: #0b2ea8;       /* darker brand for hovers */
+      --accent: #111827;          /* tooltip/bg dark */
+      --muted: #f3f4f6;           /* light gray fill */
+      --ring: rgba(33, 87, 255, .25);
+    }
+
+    html, body { background: var(--bg); }
+    .glass-card { background: rgba(255,255,255,.9); backdrop-filter: blur(10px); }
+
+    /* Buttons (no emojis/icons) */
+    .hero-btn { display:inline-flex; align-items:center; gap:.5rem; padding:.9rem 1.4rem; border-radius:999px; font-weight:800; letter-spacing:.2px;
+                transition: transform .18s ease, box-shadow .18s ease, background-color .2s ease, color .2s ease; }
+    .explore-btn { background:#fff; color:#111; }
+    .book-btn { background:var(--brand); color:#fff; }
+    .hero-btn:focus-visible { outline: 0; box-shadow: 0 0 0 4px var(--ring); }
+    .hero-btn:hover { transform: translateY(-1px); }
+
+    /* Section titles */
+    .section-title{ color:#fff; }  /* on dark backgrounds */
+    .section-k{ color: var(--ink); } /* on light backgrounds */
+
+    /* Cards */
+    .card { background: var(--card); border-radius: 1rem; box-shadow: 0 10px 30px rgba(2,6,23,.08); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(2,6,23,.14); }
+
+    /* Copy */
+    .ink { color: var(--ink); }
+    .ink-soft { color: var(--ink-soft); }
+
+    /* Scroll-in animation (no external deps) */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* County map tooltip */
+    #sc-tooltip {
+      position: absolute; pointer-events:none; background: var(--accent); color:#fff;
+      padding: 10px 12px; border-radius: 12px; font: 14px/1.3 ui-sans-serif,system-ui; 
+      box-shadow: 0 10px 24px rgba(0,0,0,.18); opacity: 0; transform: translate(-50%,-130%); 
+      transition: opacity .12s ease; z-index: 40;
+    }
+
+    /* Tabs (Aircraft Details) */
+    .tabs { display:flex; gap:.5rem; border-bottom: 1px solid #e5e7eb; }
+    .tab-btn{
+      position:relative; padding:.75rem 1rem; border-radius:.75rem .75rem 0 0; font-weight:700; color: var(--ink-soft);
+      transition: color .15s ease, background .15s ease;
+    }
+    .tab-btn[aria-selected="true"]{
+      color: var(--brand); background: #eef2ff;
+    }
+    .tab-panel{ display:none; padding: 1rem 0 0; }
+    .tab-panel.active{ display:block; }
+  </style>
+<script defer="" src="components/topbar.js"></script><script defer="" src="components/aircraft-card.js"></script><script defer="" src="components/sc-map.js"></script>  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="font-sans antialiased text-gray-800">
+<custom-topbar></custom-topbar>
+<custom-navbar></custom-navbar>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center bg-gray-900 overflow-hidden hero-section pt-24">
+<video autoplay="" class="absolute w-full h-full object-cover opacity-50 hero-video" loop="" muted="" playsinline="" poster="https://static.photos/aviation/1200x630/1">
+<source src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/videos/Piper%20ad.mp4" type="video/mp4"/>
+</video>
+<div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+<div class="animate-section" data-delay="0.1s">
+<h1 class="text-5xl md:text-6xl font-bold text-white mb-6">Fly Without Ownership</h1>
+<p class="text-xl md:text-2xl text-gray-200 mb-8 animate-section" data-delay="0.3s">Premium aircraft rental with transparent pricing and pro support</p>
+<div class="flex justify-center gap-4 animate-section" data-delay="0.5s">
+<a class="hero-btn explore-btn" href="#locations">Explore Fleet</a>
+<a class="hero-btn book-btn" href="#booking">Book Now</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Value Proposition -->
+<section class="py-20 px-4 max-w-6xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Affordable Flying for Everyone</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Making aviation accessible with budget-friendly options and payment plans.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+<i class="text-blue-600 w-8 h-8" data-feather="clock"></i>
+</div>
+<h3 class="text-xl font-bold mb-3">Flexible Rental</h3>
+<p class="text-gray-600">Hourly, daily, or long-term rentals with no hidden costs. Special senior discounts available.</p>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+<i class="text-blue-600 w-8 h-8" data-feather="map-pin"></i>
+</div>
+<h3 class="text-xl font-bold mb-3">Kershaw County Base</h3>
+<p class="text-gray-600">Operate from Woodward Field (KCDN), Camden, SC. Family-friendly environment.</p>
+</div>
+</div>
+</section>
+<!-- Combined Aircraft & Services Section -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Our Piper Cherokee</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Meticulously maintained with modern avionics and perfect for all your flying needs</p>
+</div>
+<div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition max-w-2xl mx-auto">
+<div class="h-96 bg-gray-200 overflow-hidden relative">
+<img alt="Piper Cherokee" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(2).JPEG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent flex items-end p-8">
+<h3 class="text-3xl font-bold text-white">Piper Cherokee</h3>
+</div>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-2 gap-6 mb-6">
+<div>
+<div class="flex items-center text-gray-600 mb-2">
+<i class="w-5 h-5 mr-2 text-blue-600" data-feather="users"></i>
+<span class="font-medium">4 seats</span>
+</div>
+<div class="flex items-center text-gray-600 mb-2">
+<i class="w-5 h-5 mr-2 text-blue-600" data-feather="compass"></i>
+<span class="font-medium">~500 nm range</span>
+</div>
+</div>
+<div>
+<div class="flex items-center text-gray-600 mb-2">
+<i class="w-5 h-5 mr-2 text-blue-600" data-feather="zap"></i>
+<span class="font-medium">180 hp</span>
+</div>
+<div class="flex items-center text-gray-600 mb-2">
+<i class="w-5 h-5 mr-2 text-blue-600" data-feather="clock"></i>
+<span class="font-medium">~130 kts cruise</span>
+</div>
+</div>
+</div>
+<p class="text-gray-600 mb-6">Ideal for training, leisure flights, and short business trips. Modern avionics, meticulously maintained.</p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="#tour">
+              Virtual Tour <i class="ml-2 w-4 h-4" data-feather="arrow-right"></i>
+</a>
+<a class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="#booking">
+              Book Now <i class="ml-2 w-4 h-4" data-feather="calendar"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-6xl mx-auto px-4 mt-8" id="aircraft-details">
+<div class="bg-white rounded-xl shadow-lg p-8">
+<div aria-label="Aircraft details tabs" class="tabs" role="tablist">
+<button aria-controls="panel-overview" aria-selected="true" class="tab-btn" id="tab-overview" role="tab">Overview</button>
+<button aria-controls="panel-specs" aria-selected="false" class="tab-btn" id="tab-specs" role="tab">Specs</button>
+<button aria-controls="panel-pricing" aria-selected="false" class="tab-btn" id="tab-pricing" role="tab">Pricing</button>
+<button aria-controls="panel-photos" aria-selected="false" class="tab-btn" id="tab-photos" role="tab">Photos</button>
+</div>
+<div aria-labelledby="tab-overview" class="tab-panel active" id="panel-overview" role="tabpanel">
+<div class="grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="text-2xl font-bold mb-4 text-blue-600">Your Affordable Adventure Awaits</h3>
+<p class="text-lg mb-6">Our meticulously maintained Piper Cherokee is perfect for both training and leisure flights. With a comfortable 4-seat configuration and modern avionics, it's ideal for:</p>
+<ul class="grid gap-6 mb-8">
+<li class="flex items-start">
+<i data-feather="compass" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Scenic Flights</h4>
+<p class="text-gray-600">Explore the beautiful landscapes of South Carolina from the air.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="book" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Flight Training</h4>
+<p class="text-gray-600">Perfect for students working towards their PPL or instrument rating.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="briefcase" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Business Trips</h4>
+<p class="text-gray-600">Fast regional travel with flexible scheduling.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="heart" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">$100 Hamburger Runs</h4>
+<p class="text-gray-600">Fly to nearby airports for lunch and return same day.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-blue-50 p-6 rounded-lg">
+<h4 class="text-xl font-bold mb-4">Quick Specs</h4>
+<ul class="space-y-3">
+<li class="flex justify-between"><span class="text-gray-600">Model:</span><span class="font-medium">PIPER PA-28-180</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Engine:</span><span class="font-medium">Lycoming O-360 (180hp)</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Cruise Speed:</span><span class="font-medium">130 knots</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Range:</span><span class="font-medium">500 nm</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Seats:</span><span class="font-medium">4</span></li>
+</ul>
+<div class="mt-6 bg-white p-4 rounded">
+<p class="text-blue-600 font-medium">Standard rate: <span class="text-2xl">$180/hour</span> wet</p>
+<p class="text-sm text-gray-600 mt-1">Block discounts available. Contact us for instructor availability.</p>
+</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-specs" class="tab-panel" id="panel-specs" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="text-xl font-bold mb-4 border-b pb-2">Aircraft Information</h3>
+<ul class="space-y-3">
+<li class="flex justify-between"><span class="text-gray-600">Year:</span><span class="font-medium">1975</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Serial Number:</span><span class="font-medium">28-7505151</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Airworthiness Date:</span><span class="font-medium">02/26/1975</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Category:</span><span class="font-medium">Utility, Normal</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Registration:</span><span class="font-medium">N33483</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Mode S Hex:</span><span class="font-medium">A3A837</span></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-4 border-b pb-2">Performance</h3>
+<ul class="space-y-3">
+<li class="flex justify-between"><span class="text-gray-600">Service Ceiling:</span><span class="font-medium">15,000 ft</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Fuel Capacity:</span><span class="font-medium">50 gal</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Fuel Burn:</span><span class="font-medium">8-10 gal/hr</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Useful Load:</span><span class="font-medium">900 lbs</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Baggage:</span><span class="font-medium">200 lbs</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-pricing" class="tab-panel" id="panel-pricing" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<h3 class="text-2xl font-bold mb-6 text-blue-600">Affordable Rates for Everyone</h3>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="border rounded-xl p-6">
+<h4 class="font-bold text-lg mb-2">Hourly Wet Rate</h4>
+<div class="text-3xl font-bold mb-2">$180/hr</div>
+<p class="text-gray-600">Fuel included</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Pay only when flying</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> No monthly commitment</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Perfect for training</li>
+</ul>
+</div>
+<div class="border rounded-xl p-6 border-blue-600 bg-blue-50">
+<h4 class="font-bold text-lg mb-2">10-Hour Block</h4>
+<div class="text-3xl font-bold mb-2">$1,620</div>
+<p class="text-gray-600">Save $180 (10%)</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> 1 year to use</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Priority scheduling</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Great for frequent flyers</li>
+</ul>
+</div>
+<div class="border rounded-xl p-6">
+<h4 class="font-bold text-lg mb-2">Monthly Membership</h4>
+<div class="text-3xl font-bold mb-2">$1,200/mo</div>
+<p class="text-gray-600">Up to 10 hours</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Fixed monthly cost</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Additional hours at $120</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Best for serious flyers</li>
+</ul>
+</div>
+</div>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4">
+<div class="flex">
+<i data-feather="alert-triangle" class="w-6 h-6 mr-2 text-yellow-500"></i>
+<div>
+<h4 class="font-bold">Special Discounts</h4>
+<p>Students and seniors receive 15% off all rates. Military/veterans get 20% off. Just show your ID when booking.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-photos" class="tab-panel" id="panel-photos" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<h3 class="text-2xl font-bold mb-6 text-blue-600">Our Piper Cherokee in Camden</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(29).jpg" alt="Piper Cherokee on ramp" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(11).jpg" alt="Cockpit view" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(20).jpg" alt="Flying over Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/1" alt="Downtown Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/2" alt="Lake Wateree" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/3" alt="Historic Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+</div>
+<div class="mt-6">
+<h4 class="font-bold mb-2">Popular Local Destinations</h4>
+<ul class="grid md:grid-cols-2 gap-4">
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Lake Wateree</strong> - 15 min flight
+<p class="text-sm text-gray-600">Beautiful lake with great restaurants</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Columbia Downtown Airport (KCUB)</strong> - 25 min
+<p class="text-sm text-gray-600">Great BBQ near the airport</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Charleston Executive (KJZI)</strong> - 1.2 hrs
+<p class="text-sm text-gray-600">Beach access and historic downtown</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Asheville Regional (KAVL)</strong> - 1.5 hrs
+<p class="text-sm text-gray-600">Mountain views and breweries</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Tracking -->
+<section class="py-20 bg-blue-600 text-white" id="live-status">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h2 class="text-4xl font-bold mb-4">Live Aircraft Tracking</h2>
+      <div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+      <p class="text-xl text-blue-100 max-w-3xl mx-auto">Real-time position of N33483</p>
+      <p class="text-sm mt-2">Status: <span id="tracker-status" class="font-medium">Connecting...</span></p>
+      <p id="tracker-retry" class="text-sm mt-2 hidden">
+        <a href="javascript:window.location.reload()" class="underline">Map not loading? Try refresh</a>
+      </p>
+    </div>
+    <div class="bg-white rounded-xl shadow-xl p-4">
+      <div id="flight-map" class="h-[500px] rounded-lg"></div>
+      <div class="grid grid-cols-4 gap-4 mt-4 text-center">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-sm text-blue-800">Altitude</div>
+          <div id="altitude" class="text-2xl font-bold text-blue-600">-- ft</div>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-sm text-blue-800">Speed</div>
+          <div id="speed" class="text-2xl font-bold text-blue-600">-- kts</div>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-sm text-blue-800">Heading</div>
+          <div id="heading" class="text-2xl font-bold text-blue-600">-- °</div>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-sm text-blue-800">Last Update</div>
+          <div id="last-update" class="text-xl font-bold text-blue-600">--</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Location Section -->
+<section class="py-20 bg-gray-900 text-white" id="locations">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Our Location</h2>
+<div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+<p class="text-xl text-gray-300 max-w-3xl mx-auto">Visit us at our home base in Camden, South Carolina</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="bg-white rounded-xl overflow-hidden shadow-lg h-96">
+<div id="location-map" class="w-full h-full"></div>
+</div>
+<div class="p-6">
+<h3 class="text-2xl font-bold mb-4">Woodward Field (KCDN)</h3>
+<p class="mb-4">2203 Airline Dr, Camden, SC 29020</p>
+<div class="space-y-4">
+<div class="flex items-start">
+<i data-feather="clock" class="w-5 h-5 mr-2 mt-1 text-blue-400"></i>
+<div>
+<h4 class="font-bold">Hours</h4>
+<p>Mon-Fri: 7AM-7PM<br>Sat-Sun: 8AM-6PM</p>
+</div>
+</div>
+<div class="flex items-start">
+<i data-feather="phone" class="w-5 h-5 mr-2 mt-1 text-blue-400"></i>
+<div>
+<h4 class="font-bold">Contact</h4>
+<p>(803) 555-1234<br>fly@bluewings.com</p>
+</div>
+</div>
+<div class="flex items-start">
+<i data-feather="info" class="w-5 h-5 mr-2 mt-1 text-blue-400"></i>
+<div>
+<h4 class="font-bold">Facilities</h4>
+<p>Free parking • Pilot lounge • Fuel available • Flight school</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Flight Instructors -->
+<section class="py-20 bg-gray-50" id="instructors">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Meet Our Instructors</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Patient, experienced instructors for all skill levels</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-full h-64 bg-gray-200 rounded-lg overflow-hidden mb-6">
+<img alt="Ray Griffin" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/Resized_20250302_143036.JPEG"/>
+</div>
+<h3 class="text-2xl font-bold mb-2">Ray Griffin</h3>
+<p class="text-blue-600 font-medium mb-4">Chief Flight Instructor</p>
+<p class="text-gray-600 mb-6">U.S. Air Force veteran with 30+ years experience. Specializes in first-time flyers.</p>
+<blockquote class="border-l-4 border-blue-600 pl-4 text-gray-600 mb-6 italic">
+            "Anyone can learn to fly - it's about patience and persistence."
+          </blockquote>
+<div class="flex flex-wrap gap-3">
+<a class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="#booking">
+              Book Lesson <i class="ml-2 w-4 h-4" data-feather="calendar"></i>
+</a>
+<a class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="mailto:ray@bluewings.example">
+              Contact <i class="ml-2 w-4 h-4" data-feather="mail"></i>
+</a>
+</div>
+</div>
+
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-full h-64 bg-gray-200 rounded-lg overflow-hidden mb-6">
+<img alt="Sarah Johnson" class="w-full h-full object-cover" src="https://static.photos/people/640x360/1"/>
+</div>
+<h3 class="text-2xl font-bold mb-2">Sarah Johnson</h3>
+<p class="text-blue-600 font-medium mb-4">Senior Instructor</p>
+<p class="text-gray-600 mb-6">Former airline pilot with focus on affordable training programs for families.</p>
+<blockquote class="border-l-4 border-blue-600 pl-4 text-gray-600 mb-6 italic">
+            "Flying should be accessible to everyone, regardless of budget."
+          </blockquote>
+<div class="flex flex-wrap gap-3">
+<a class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="#booking">
+              Book Lesson <i class="ml-2 w-4 h-4" data-feather="calendar"></i>
+</a>
+<a class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="mailto:sarah@bluewings.example">
+              Contact <i class="ml-2 w-4 h-4" data-feather="mail"></i>
+</a>
+</div>
+</div>
+
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-full h-64 bg-gray-200 rounded-lg overflow-hidden mb-6">
+<img alt="Mike Wilson" class="w-full h-full object-cover" src="https://static.photos/people/640x360/2"/>
+</div>
+<h3 class="text-2xl font-bold mb-2">Mike Wilson</h3>
+<p class="text-blue-600 font-medium mb-4">CFI & Ground Instructor</p>
+<p class="text-gray-600 mb-6">Specializes in helping older students and those returning to flying after years away.</p>
+<blockquote class="border-l-4 border-blue-600 pl-4 text-gray-600 mb-6 italic">
+            "It's never too late to earn your wings."
+          </blockquote>
+<div class="flex flex-wrap gap-3">
+<a class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="#booking">
+              Book Lesson <i class="ml-2 w-4 h-4" data-feather="calendar"></i>
+</a>
+<a class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-2 px-6 rounded-full inline-flex items-center transition" href="mailto:mike@bluewings.example">
+              Contact <i class="ml-2 w-4 h-4" data-feather="mail"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery -->
+<section class="py-20" id="ugc">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">From Our Flyers</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">See Bluewings through our customers' eyes</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<a class="gallery-item" href="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(25).jpg">
+<img alt="Customer photo" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition" loading="lazy" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(25).jpg"/>
+</a>
+<a class="gallery-item" href="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(27).jpg">
+<img alt="Customer photo" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition" loading="lazy" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(27).jpg"/>
+</a>
+<a class="gallery-item" href="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(28).jpg">
+<img alt="Customer photo" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition" loading="lazy" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(28).jpg"/>
+</a>
+<a class="gallery-item" href="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(30).jpg">
+<img alt="Customer photo" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition" loading="lazy" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(30).jpg"/>
+</a>
+</div>
+<div class="text-center mt-8">
+<a class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium" href="#">
+<i class="w-5 h-5 mr-2" data-feather="camera"></i> Share your Bluewings moment
+        </a>
+</div>
+</div>
+</section>
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<h3 class="text-2xl font-bold mb-4 text-blue-600">Your Affordable Adventure Awaits</h3>
+<p class="text-lg mb-6">Our meticulously maintained Piper Cherokee is perfect for both training and leisure flights. With a comfortable 4-seat configuration and modern avionics, it's ideal for:</p>
+<ul class="grid md:grid-cols-2 gap-6 mb-8">
+<li class="flex items-start">
+<i data-feather="compass" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Scenic Flights</h4>
+<p class="text-gray-600">Explore the beautiful landscapes of South Carolina from the air.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="book" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Flight Training</h4>
+<p class="text-gray-600">Perfect for students working towards their PPL or instrument rating.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="briefcase" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">Business Trips</h4>
+<p class="text-gray-600">Fast regional travel with flexible scheduling.</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="heart" class="w-6 h-6 mr-3 text-blue-600"></i>
+<div>
+<h4 class="font-bold mb-1">$100 Hamburger Runs</h4>
+<p class="text-gray-600">Fly to nearby airports for lunch and return same day.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="tab-panel" id="panel-specs" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg grid md:grid-cols-2 gap-8">
+<div>
+<h3 class="text-xl font-bold mb-4 border-b pb-2">Aircraft Information</h3>
+<ul class="space-y-3">
+<li class="flex justify-between"><span class="text-gray-600">Model:</span><span class="font-medium">PIPER PA-28-180</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Year:</span><span class="font-medium">1975</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Engine:</span><span class="font-medium">Lycoming O-360 (180hp)</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Serial Number:</span><span class="font-medium">28-7505151</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Airworthiness Date:</span><span class="font-medium">02/26/1975</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Category:</span><span class="font-medium">Utility, Normal</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Registration:</span><span class="font-medium">N33483</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Mode S Hex:</span><span class="font-medium">A3A837</span></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-4 border-b pb-2">Performance</h3>
+<ul class="space-y-3">
+<li class="flex justify-between"><span class="text-gray-600">Cruise Speed:</span><span class="font-medium">130 knots</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Range:</span><span class="font-medium">500 nm</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Service Ceiling:</span><span class="font-medium">15,000 ft</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Fuel Capacity:</span><span class="font-medium">50 gal</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Fuel Burn:</span><span class="font-medium">8-10 gal/hr</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Seats:</span><span class="font-medium">4</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Useful Load:</span><span class="font-medium">900 lbs</span></li>
+<li class="flex justify-between"><span class="text-gray-600">Baggage:</span><span class="font-medium">200 lbs</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="tab-panel" id="panel-pricing" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<h3 class="text-2xl font-bold mb-6 text-blue-600">Affordable Rates for Everyone</h3>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="border rounded-xl p-6">
+<h4 class="font-bold text-lg mb-2">Hourly Wet Rate</h4>
+<div class="text-3xl font-bold mb-2">$180/hr</div>
+<p class="text-gray-600">Fuel included</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Pay only when flying</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> No monthly commitment</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Perfect for training</li>
+</ul>
+</div>
+<div class="border rounded-xl p-6 border-blue-600 bg-blue-50">
+<h4 class="font-bold text-lg mb-2">10-Hour Block</h4>
+<div class="text-3xl font-bold mb-2">$1,620</div>
+<p class="text-gray-600">Save $180 (10%)</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> 1 year to use</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Priority scheduling</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Great for frequent flyers</li>
+</ul>
+</div>
+<div class="border rounded-xl p-6">
+<h4 class="font-bold text-lg mb-2">Monthly Membership</h4>
+<div class="text-3xl font-bold mb-2">$1,200/mo</div>
+<p class="text-gray-600">Up to 10 hours</p>
+<ul class="mt-4 space-y-2">
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Fixed monthly cost</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Additional hours at $120</li>
+<li class="flex items-center"><i data-feather="check" class="w-4 h-4 mr-2 text-green-500"></i> Best for serious flyers</li>
+</ul>
+</div>
+</div>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4">
+<div class="flex">
+<i data-feather="alert-triangle" class="w-6 h-6 mr-2 text-yellow-500"></i>
+<div>
+<h4 class="font-bold">Special Discounts</h4>
+<p>Students and seniors receive 15% off all rates. Military/veterans get 20% off. Just show your ID when booking.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="tab-panel" id="panel-photos" role="tabpanel">
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<h3 class="text-2xl font-bold mb-6 text-blue-600">Our Piper Cherokee in Camden</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(29).jpg" alt="Piper Cherokee on ramp" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(11).jpg" alt="Cockpit view" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(20).jpg" alt="Flying over Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/1" alt="Downtown Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/2" alt="Lake Wateree" class="rounded-lg shadow-md hover:shadow-xl transition">
+<img src="https://static.photos/travel/640x360/3" alt="Historic Camden" class="rounded-lg shadow-md hover:shadow-xl transition">
+</div>
+<div class="mt-6">
+<h4 class="font-bold mb-2">Popular Local Destinations</h4>
+<ul class="grid md:grid-cols-2 gap-4">
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Lake Wateree</strong> - 15 min flight
+<p class="text-sm text-gray-600">Beautiful lake with great restaurants</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Columbia Downtown Airport (KCUB)</strong> - 25 min
+<p class="text-sm text-gray-600">Great BBQ near the airport</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Charleston Executive (KJZI)</strong> - 1.2 hrs
+<p class="text-sm text-gray-600">Beach access and historic downtown</p>
+</div>
+</li>
+<li class="flex items-start">
+<i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5 text-blue-600"></i>
+<div>
+<strong>Asheville Regional (KAVL)</strong> - 1.5 hrs
+<p class="text-sm text-gray-600">Mountain views and breweries</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Virtual Tours (Piper + Flight Simulator) -->
+<section class="py-20 bg-gray-50" id="tour">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Virtual Tours</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Explore before you fly</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Piper Cherokee gallery -->
+<div class="bg-white rounded-xl overflow-hidden shadow-lg h-96 relative">
+<img alt="Piper Cherokee – Exterior/Interior" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(2).JPEG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+<div>
+<h3 class="text-2xl font-bold text-white mb-2">Piper Cherokee Tour</h3>
+<p class="text-gray-200 mb-4">Photos + details with booking</p>
+<a class="bg-white text-gray-900 font-medium py-2 px-6 rounded-full inline-flex items-center" href="#booking">
+                Book Piper <i class="ml-2 w-4 h-4" data-feather="arrow-right"></i>
+</a>
+</div>
+</div>
+</div>
+<!-- Flight Simulator -->
+<div class="bg-white rounded-xl overflow-hidden shadow-lg h-96 relative">
+<img alt="Flight Simulator" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/1%20(4).JPEG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+<div>
+<h3 class="text-2xl font-bold text-white mb-2">Flight Simulator – $40/hr</h3>
+<p class="text-gray-200 mb-4">Great for procedures; counts toward training hours</p>
+<a class="bg-white text-gray-900 font-medium py-2 px-6 rounded-full inline-flex items-center" href="#booking">
+                Reserve Simulator <i class="ml-2 w-4 h-4" data-feather="play"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Offerings -->
+<section class="py-20">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">Flexible solutions for all your aviation needs</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+<i class="text-blue-600 w-8 h-8" data-feather="clock"></i>
+</div>
+<h3 class="text-xl font-bold mb-3">Hourly Rental</h3>
+<p class="text-gray-600 mb-4">Perfect for training, sightseeing, or short trips.</p>
+<ul class="text-gray-600 space-y-2 mb-6">
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Pay only for flight time</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Fuel included</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Instructor available</li>
+</ul>
+<a class="text-blue-600 font-medium inline-flex items-center" href="#booking">
+            Get Quote <i class="ml-2 w-4 h-4" data-feather="arrow-right"></i>
+</a>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+<i class="text-blue-600 w-8 h-8" data-feather="calendar"></i>
+</div>
+<h3 class="text-xl font-bold mb-3">Long Term Solutions</h3>
+<p class="text-gray-600 mb-4">Monthly/annual agreements, discounted rates, priority scheduling.</p>
+<ul class="text-gray-600 space-y-2 mb-6">
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Cost savings</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Fixed monthly payments</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Maintenance included</li>
+</ul>
+<a class="text-blue-600 font-medium inline-flex items-center" href="#booking">
+            Learn More <i class="ml-2 w-4 h-4" data-feather="arrow-right"></i>
+</a>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+<i class="text-blue-600 w-8 h-8" data-feather="key"></i>
+</div>
+<h3 class="text-xl font-bold mb-3">Turnkey Support</h3>
+<p class="text-gray-600 mb-4">Complete aircraft management: maintenance, scheduling, crew.</p>
+<ul class="text-gray-600 space-y-2 mb-6">
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>No operational hassles</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>Dedicated account manager</li>
+<li class="flex items-center"><i class="w-4 h-4 mr-2 text-blue-600" data-feather="check"></i>24/7 support</li>
+</ul>
+<a class="text-blue-600 font-medium inline-flex items-center" href="#booking">
+            Contact Us <i class="ml-2 w-4 h-4" data-feather="arrow-right"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Booking -->
+<section class="py-20 bg-blue-600" id="booking">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-white mb-4">Ready to Fly?</h2>
+<div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+<p class="text-xl text-blue-100 max-w-3xl mx-auto">Book our Piper Cherokee in Camden, SC</p>
+</div>
+<div class="bg-white rounded-xl shadow-xl p-8 max-w-3xl mx-auto">
+<form>
+<div class="mb-6">
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+<div class="flex items-center">
+<i class="w-5 h-5 text-blue-600 mr-2" data-feather="map-pin"></i>
+<span class="font-medium">Woodward Field (KCDN), Camden, SC</span>
+</div>
+<div class="flex items-center mt-2">
+<i class="w-5 h-5 text-blue-600 mr-2" data-feather="airplane"></i>
+<span class="font-medium">Piper Cherokee</span>
+</div>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+<div>
+<label class="block text-gray-700 font-medium mb-2" for="date">Date</label>
+<input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-blue-500" id="date" type="date"/>
+</div>
+<div>
+<label class="block text-gray-700 font-medium mb-2" for="time">Time</label>
+<input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-blue-500" id="time" type="time"/>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-gray-700 font-medium mb-2" for="duration">Duration</label>
+<select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-blue-500" id="duration">
+<option value="1">1 hour</option>
+<option value="2">2 hours</option>
+<option value="4">4 hours</option>
+<option value="8">Full day (8 hours)</option>
+<option value="24">24 hours</option>
+</select>
+</div>
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg transition" type="submit">
+            Get Instant Quote
+          </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Client Voices -->
+<section class="py-20 bg-gray-50">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
+<div class="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4">
+<img alt="Client" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/Resized_20250307_131600.JPEG"/>
+</div>
+<div>
+<h4 class="font-bold">James Wilson</h4>
+<p class="text-gray-600 text-sm">Business Owner</p>
+</div>
+</div>
+<div class="text-gray-700 mb-4">
+            "Bluewings has transformed how I do business. Quality aircraft without ownership headaches."
+          </div>
+<div class="flex text-yellow-400">
+<i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i>
+</div>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4">
+<img alt="Client" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/Resized_20250307_155140.JPEG"/>
+</div>
+<div>
+<h4 class="font-bold">Sarah Johnson</h4>
+<p class="text-gray-600 text-sm">Flight Instructor</p>
+</div>
+</div>
+<div class="text-gray-700 mb-4">
+            "Impeccable maintenance. Seamless booking. My students love flying with Bluewings."
+          </div>
+<div class="flex text-yellow-400">
+<i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i>
+</div>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-lg">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4">
+<img alt="Client" class="w-full h-full object-cover" src="https://huggingface.co/spaces/buewa/skywings-aviation-portal/resolve/main/images/Resized_20250302_143036.JPEG"/>
+</div>
+<div>
+<h4 class="font-bold">Michael Chen</h4>
+<p class="text-gray-600 text-sm">Entrepreneur</p>
+</div>
+</div>
+<div class="text-gray-700 mb-4">
+            "Turnkey support saves me hours. I show up and fly — they handle the rest."
+          </div>
+<div class="flex text-yellow-400">
+<i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i><i class="w-4 h-4" data-feather="star"></i>
+</div>
+</div>
+</div>
+</div>
+
+<section class="py-20 bg-gray-100" id="deals">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-2">Current Deals &amp; Promos</h2>
+      <p class="text-gray-600">Save on training, time building, and $100 hamburger runs.</p>
+    </div>
+    <deals-promo></deals-promo>
+  </div>
+</section>
+</section>
+<custom-footer></custom-footer>
+<!-- Scripts -->
+<script>
+    // Feather icons after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+
+    // === South Carolina county silhouette map (Google Maps Data Layer) ===
+    const SC_BASE_FILL   = '#f3f4f6';
+    const SC_STROKE      = '#d1d5db';
+    const HOVER_FILL     = '#e5efff';
+    const KERSHAW_FILL   = '#e9f2ff';
+    const KERSHAW_HOVER  = '#bdd3ff';
+
+    // Public GeoJSON (SC counties) via jsDelivr CDN
+    const SC_COUNTIES_GEOJSON =
+      'https://cdn.jsdelivr.net/gh/codeforamerica/click_that_hood@master/public/data/south-carolina-counties.geojson';
+
+    const KERSHAW_NAME = 'Kershaw';
+    let scMap, activeFeature = null;
+
+    function initSCMap() {
+      scMap = new google.maps.Map(document.getElementById('sc-county-map'), {
+        center: { lat: 33.85, lng: -80.9 }, // SC center-ish
+        zoom: 7,
+        disableDefaultUI: true,
+        gestureHandling: 'greedy',
+        styles: [
+          { featureType: 'all', elementType: 'labels', stylers: [{visibility:'off'}] },
+          { featureType: 'administrative', elementType: 'geometry', stylers: [{visibility:'off'}] },
+          { featureType: 'poi', stylers: [{visibility:'off'}] },
+          { featureType: 'road', stylers: [{visibility:'off'}] },
+          { featureType: 'transit', stylers: [{visibility:'off'}] },
+          { featureType: 'water', stylers: [{color:'#eef6ff'}] }
+        ]
+      });
+
+      scMap.data.loadGeoJson(SC_COUNTIES_GEOJSON, null, () => {
+        // Fit to bounds of SC
+        const bounds = new google.maps.LatLngBounds();
+        scMap.data.forEach(f => processPoints(f.getGeometry(), bounds.extend, bounds));
+        scMap.fitBounds(bounds);
+      });
+
+      scMap.data.setStyle((feature) => {
+        const name = (feature.getProperty('name') || feature.getProperty('NAME') || '').trim();
+        const isKershaw = name === KERSHAW_NAME;
+        return {
+          fillColor: isKershaw ? KERSHAW_FILL : SC_BASE_FILL,
+          fillOpacity: 1,
+          strokeColor: SC_STROKE,
+          strokeOpacity: 1,
+          strokeWeight: 1
+        };
+      });
+
+      const tip = document.getElementById('sc-tooltip');
+
+      scMap.data.addListener('mouseover', (e) => {
+        const name = (e.feature.getProperty('name') || e.feature.getProperty('NAME') || '').trim();
+        const isKershaw = name === KERSHAW_NAME;
+        activeFeature = e.feature;
+
+        scMap.data.overrideStyle(e.feature, {
+          fillColor: isKershaw ? KERSHAW_HOVER : HOVER_FILL
+        });
+
+        tip.style.opacity = 1;
+        tip.textContent = isKershaw ? 'Kershaw County / KCDN' : (name ? `${name} County` : 'County');
+        positionTooltip(tip, e);
+      });
+
+      scMap.data.addListener('mousemove', (e) => positionTooltip(document.getElementById('sc-tooltip'), e));
+
+      scMap.data.addListener('mouseout', (e) => {
+        activeFeature = null;
+        scMap.data.revertStyle(e.feature);
+        document.getElementById('sc-tooltip').style.opacity = 0;
+      });
+
+      // Click-through example for Kershaw -> scroll to booking
+      scMap.data.addListener('click', (e) => {
+        const name = (e.feature.getProperty('name') || e.feature.getProperty('NAME') || '').trim();
+        if (name === KERSHAW_NAME) {
+          document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!scMap) return;
+        if (activeFeature) scMap.data.overrideStyle(activeFeature, {}); // repaint
+      });
+    }
+
+    function positionTooltip(node, evt) {
+      if (!evt || !evt.pixel) return;
+      const rect = document.getElementById('sc-county-map').getBoundingClientRect();
+      node.style.left = (rect.left + evt.pixel.x) + 'px';
+      node.style.top  = (rect.top  + evt.pixel.y) + 'px';
+    }
+
+    // Walk all points in geometry for bounds calc
+    function processPoints(geometry, callback, thisArg) {
+      if (geometry instanceof google.maps.LatLng) {
+        callback.call(thisArg, geometry);
+      } else if (geometry instanceof google.maps.Data.Point) {
+        callback.call(thisArg, geometry.get());
+      } else {
+        geometry.getArray().forEach(g => processPoints(g, callback, thisArg));
+      }
+    }
+  </script>
+<script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+<script src="script.js"></script><script>if (window.feather) { feather.replace(); }</script><script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+  <script src="deals-promo.js"></script>
+</body>
+</html>

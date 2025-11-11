@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Calendar | Bluewings Aviation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="components/topbar.js"></script>
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+</head>
+<body class="bg-gray-50">
+  <custom-topbar></custom-topbar>
+  <custom-navbar></custom-navbar>
+
+  <main class="max-w-6xl mx-auto py-12 px-4">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">Event Calendar</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">View upcoming events, holidays, and special promotions</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="p-6 border-b">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-bold">November 2023</h2>
+          <div class="flex gap-2">
+            <button class="bg-gray-100 hover:bg-gray-200 p-2 rounded-full">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="bg-gray-100 hover:bg-gray-200 p-2 rounded-full">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full">
+              Today
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 gap-px bg-gray-200">
+        <div class="bg-gray-100 p-2 text-center font-medium">Sun</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Mon</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Tue</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Wed</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Thu</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Fri</div>
+        <div class="bg-gray-100 p-2 text-center font-medium">Sat</div>
+
+        <!-- Calendar days would be dynamically generated here -->
+        <div class="bg-white p-2 h-32">1</div>
+        <div class="bg-white p-2 h-32">2</div>
+        <div class="bg-white p-2 h-32">3</div>
+        <div class="bg-white p-2 h-32">4</div>
+        <div class="bg-white p-2 h-32">5</div>
+        <div class="bg-white p-2 h-32">6</div>
+        <div class="bg-white p-2 h-32">7</div>
+        <!-- More days... -->
+      </div>
+    </div>
+
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-4">Upcoming Events</h3>
+        <div class="space-y-4">
+          <div class="border-l-4 border-blue-600 pl-4 py-2">
+            <div class="font-medium">Thanksgiving Special</div>
+            <div class="text-sm text-gray-600">Nov 23, 2023</div>
+            <div class="text-sm">20% off all rentals</div>
+          </div>
+          <div class="border-l-4 border-green-600 pl-4 py-2">
+            <div class="font-medium">Pilot Meetup</div>
+            <div class="text-sm text-gray-600">Nov 15, 2023</div>
+            <div class="text-sm">Networking event</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-4">Add New Event</h3>
+        <form>
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Event Title</label>
+            <input type="text" class="w-full px-4 py-2 border rounded-lg">
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Date</label>
+            <input type="date" class="w-full px-4 py-2 border rounded-lg">
+          </div>
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+            Add Event
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <custom-footer></custom-footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N33483 Flight Tracker | Bluewings Aviation</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="components/navbar.js"></script>
+  <script src="components/footer.js"></script>
+  <style>
+    #map { height: 600px; }
+    .flight-item { 
+      cursor: pointer; 
+      transition: all 0.2s ease;
+    }
+    .flight-item:hover {
+      background: #f0f7ff;
+    }
+    .flight-item.active {
+      background: #e1f0ff;
+      border-left: 4px solid #3b82f6;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <custom-navbar></custom-navbar>
+
+  <main class="max-w-6xl mx-auto py-12 px-4">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">N33483 Flight History</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">Track recent flights of our Piper Cherokee</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="grid md:grid-cols-3 gap-0">
+        <div class="border-r p-4 overflow-y-auto" style="max-height: 600px;">
+          <h3 class="font-bold text-lg mb-4">Recent Flights</h3>
+          <div id="flight-list" class="space-y-2"></div>
+        </div>
+        <div class="md:col-span-2">
+          <div id="map"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+      <h3 class="text-xl font-bold mb-4">About This Tracker</h3>
+      <p class="mb-4">This map shows the recent flight paths of our Piper Cherokee (N33483) using open flight data from the OpenSky Network. No login required - all data is publicly available.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h4 class="font-bold mb-2">How it works</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Polls public ADS-B data every 10 seconds</li>
+            <li>Shows flights from past 7 days</li>
+            <li>Flight segments separated by >10 min gaps</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Data Sources</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <a href="https://opensky-network.org" target="_blank" class="text-blue-600 hover:underline flex items-center">
+                <i data-feather="external-link" class="w-4 h-4 mr-2"></i> OpenSky Network
+              </a>
+            </li>
+            <li class="flex items-center">
+              <a href="https://openstreetmap.org" target="_blank" class="text-blue-600 hover:underline flex items-center">
+                <i data-feather="external-link" class="w-4 h-4 mr-2"></i> OpenStreetMap
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <custom-footer></custom-footer>
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      feather.replace();
+      
+      // Initialize map
+      const map = L.map('map').setView([34.2836, -80.5683], 10);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+      
+      // Load flight data
+      try {
+        const response = await fetch('/api/flights');
